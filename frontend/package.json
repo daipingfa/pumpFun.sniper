@@ -1,0 +1,49 @@
+{
+  "name": "pump-fun-sniper-dashboard",
+  "version": "1.0.0",
+  "description": "Real-time Solana token monitoring dashboard for Pump.fun with Vue3 and TypeScript",
+  "private": true,
+  "type": "module",
+  "keywords": [
+    "solana",
+    "pump.fun",
+    "cryptocurrency",
+    "trading",
+    "dashboard",
+    "vue3",
+    "typescript",
+    "defi",
+    "web3",
+    "token-sniper"
+  ],
+  "author": "Pump.fun Sniper Contributors",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/yourusername/pump-fun-sniper.git"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@ant-design/icons-vue": "^7.0.0",
+    "@antv/g2plot": "^2.4.34",
+    "ant-design-vue": "^4.0.0",
+    "axios": "^1.5.0",
+    "lightweight-charts": "^4.1.0",
+    "sockjs-client": "^1.6.1",
+    "@stomp/stompjs": "^7.0.0",
+    "vue": "^3.4.0",
+    "vue-router": "^4.2.5"
+  },
+  "devDependencies": {
+    "@types/node": "^20.10.0",
+    "@vitejs/plugin-vue": "^5.0.0",
+    "typescript": "^5.2.2",
+    "vite": "^5.0.0",
+    "vue-tsc": "^1.8.22"
+  }
+}
+

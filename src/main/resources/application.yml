@@ -1,0 +1,102 @@
+server:
+  port: 8080
+
+http:
+  proxy:
+    enabled: true
+    host: 127.0.0.1
+    port: 10809
+
+sniper:
+  rpc-url: https://api.mainnet-beta.solana.com
+  enable-chain-listener: false
+  max-risk-score: 75
+  enable-advanced-filter: false  #默认禁用过滤器
+  
+  # 项目认证过滤器配置
+  check-verification: false      # 是否启用项目认证检查
+  require-verification: false   # 是否要求必须通过认证（true=未认证直接拒绝）
+  
+  # DEX Screener 过滤器配置
+  dexscreener:
+    enabled: false               # 是否启用 DEX Screener 检查
+    api-key: ""                 # DEX Screener API Key（付费版需要，免费版可为空）
+  
+  # 链下过滤器配置
+  offchain:
+    bonding-curve:
+      min-liquidity: 5.0          # 最小流动性阈值（SOL）
+      min-marketcap: 20.0         # 最小市值阈值（SOL）
+      min-initial-buy: 3.0        # 最小初始买入量阈值（SOL）
+    holder:
+      top1-threshold: 40.0        # Top1 持币集中度阈值（%）
+      top10-threshold: 80.0       # Top10 持币集中度阈值（%）
+    metadata:
+      timeout-seconds: 5          # Metadata 请求超时时间（秒）
+
+spring:
+  application:
+    name: pump-fun-sniper
+  
+  # 数据源配置 - 建议使用环境变量覆盖敏感信息
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: ${DB_URL:jdbc:mysql://192.168.0.103:3306/pump_sniper?useUnicode=true&characterEncoding=utf8&useSSL=false&serverTimezone=Asia/Shanghai&allowPublicKeyRetrieval=true}
+    username: ${DB_USERNAME:root}
+    password: ${DB_PASSWORD:123456}
+    hikari:
+      minimum-idle: 5
+      maximum-pool-size: 20
+      auto-commit: true
+      idle-timeout: 30000
+      pool-name: PumpSniperHikariCP
+      max-lifetime: 1800000
+      connection-timeout: 30000
+      connection-test-query: SELECT 1
+
+# MyBatis Plus 配置
+mybatis-plus:
+  mapper-locations: classpath*:/mapper/**/*.xml
+  type-aliases-package: com.pump.entity
+  configuration:
+    map-underscore-to-camel-case: true
+    # 关闭 SQL 日志打印，避免大量刷屏
+    log-impl: org.apache.ibatis.logging.nologging.NoLoggingImpl
+  global-config:
+    db-config:
+      id-type: auto
+      logic-delete-value: 1
+      logic-not-delete-value: 0
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+
+# SpringDoc OpenAPI 配置
+springdoc:
+  api-docs:
+    path: /api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+    enabled: true
+
+# 交易配置 - 敏感信息建议使用环境变量
+trade:
+  current-platform: MOCK  # 当前使用的交易平台: MOCK, OKX, BINANCE
+  mock:
+    initial-balance: "100"  # 模拟盘初始资金（SOL）
+    fee-rate: "0.0025"      # 手续费率（0.25%）
+  okx:
+    api-key: ${OKX_API_KEY:your_api_key_here}
+    secret-key: ${OKX_SECRET_KEY:your_secret_key_here}
+    passphrase: ${OKX_PASSPHRASE:your_passphrase_here}
+    chain-index: "501" # Solana Chain Index
+    sandbox: false # Web3 API 默认为生产环境
+    base-url: "https://web3.okx.com"
+  binance:
+    api-key: ${BINANCE_API_KEY:}
+    secret-key: ${BINANCE_SECRET_KEY:}
+    testnet: true  # 是否使用测试网
+
